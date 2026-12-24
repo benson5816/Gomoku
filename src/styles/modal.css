@@ -1,0 +1,340 @@
+/* 彈窗、勝負面板、檢視底欄與禁手大字浮動提示樣式 */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(16px + env(safe-area-inset-top))
+    calc(16px + env(safe-area-inset-right))
+    calc(16px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+  background-color: rgba(36, 22, 10, 0.48);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: fadeInBackdrop 160ms ease-out;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-card);
+  border: 2px solid var(--border-warm);
+  box-shadow: var(--shadow-modal);
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  animation: popInCard 180ms ease-out;
+}
+
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popInCard {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 勝負結果面板 */
+.result-card {
+  border-color: var(--accent-wood);
+}
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.result-badge--win {
+  background-color: #fff3c9;
+  border-color: #e6ad19;
+  color: #8f6200;
+}
+
+.result-badge--lose {
+  background-color: var(--accent-primary-soft);
+  border-color: #d69d91;
+  color: var(--accent-primary);
+}
+
+.result-badge--draw {
+  background-color: var(--surface-soft);
+  border-color: var(--border-strong);
+  color: var(--ink-secondary);
+}
+
+.result-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.result-detail {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-retry-note {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-jade-soft);
+  border: 1px solid rgba(45, 106, 79, 0.3);
+  color: var(--accent-jade);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.result-btn {
+  min-height: 48px;
+  padding: 8px 10px;
+  font-size: 15.5px;
+  font-weight: 800;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-btn--full {
+  grid-column: 1 / -1;
+  min-height: 52px;
+  font-size: 17px;
+}
+
+/* 檢視棋盤模式的底部浮動收合列（不遮擋發光五子連線） */
+.result-viewing-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  padding:
+    8px
+    calc(10px + env(safe-area-inset-right))
+    calc(10px + env(safe-area-inset-bottom))
+    calc(10px + env(safe-area-inset-left));
+  background-color: rgba(255, 251, 244, 0.96);
+  border-top: 2px solid var(--accent-wood);
+  box-shadow: 0 -8px 24px rgba(42, 24, 8, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewing-summary {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewing-retry-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-jade-soft);
+  color: var(--accent-jade);
+}
+
+.viewing-actions {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.viewing-btn {
+  min-height: 46px;
+  padding: 4px 3px;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 確認對話框 */
+.confirm-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.confirm-body {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.confirm-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.confirm-btn {
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+/* 禁手大字高對比浮動提示（絕不阻擋後續觸控） */
+.forbidden-toast {
+  position: fixed;
+  top: calc(var(--topbar-height) + var(--status-height) + 12px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  pointer-events: none;
+  width: calc(100% - 28px);
+  max-width: 360px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--forbidden-bg);
+  border: 2px solid var(--forbidden-border);
+  box-shadow: 0 12px 32px rgba(72, 12, 12, 0.44);
+  color: var(--ink-inverse);
+  text-align: center;
+  animation: toastSlideIn 180ms ease-out;
+}
+
+.forbidden-toast-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.forbidden-toast-detail {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 0.96;
+}
+
+/* 非致命資訊提示（如無合法提示點） */
+.info-toast {
+  position: fixed;
+  bottom: calc(var(--actionbar-height) + 14px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  pointer-events: none;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--info-bg);
+  border: 1.5px solid rgba(226, 240, 232, 0.55);
+  box-shadow: 0 8px 22px rgba(24, 38, 30, 0.34);
+  color: var(--ink-inverse);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  animation: toastSlideUp 180ms ease-out;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (min-width: 640px) {
+  .modal-card {
+    max-width: 400px;
+    padding: 26px 24px 22px;
+  }
+
+  .viewing-actions {
+    gap: 10px;
+  }
+
+  .viewing-btn {
+    min-height: 48px;
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 365px) {
+  .viewing-btn {
+    font-size: 12px;
+    padding: 4px 2px;
+  }
+}

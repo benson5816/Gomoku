@@ -1,0 +1,409 @@
+/* 對局畫面樣式（嚴格 100dvh 單頁滿版、零水平捲動、觸控放大鏡） */
+
+.app-shell--game {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* 頂部列（手機 56px / 平板 64px） */
+.game-topbar {
+  flex: 0 0 var(--topbar-height);
+  height: var(--topbar-height);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background-color: rgba(255, 251, 244, 0.88);
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-warm);
+  box-shadow: var(--shadow-btn);
+}
+
+.topbar-btn.is-muted {
+  color: var(--ink-secondary);
+  background-color: var(--surface-soft);
+}
+
+.topbar-pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-warm);
+  overflow: hidden;
+}
+
+.topbar-pill-main {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar-pill-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.topbar-pill-sub.is-renju {
+  color: var(--accent-primary);
+}
+
+/* 狀態列（固定高度防止版面跳動） */
+.game-status {
+  flex: 0 0 var(--status-height);
+  height: var(--status-height);
+  width: 100%;
+  padding: 4px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: rgba(248, 241, 229, 0.72);
+  border-bottom: 1px solid #e4d6c2;
+}
+
+.status-players {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-warm);
+  background-color: var(--surface-card);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.player-chip.is-active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-soft);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 6px rgba(139, 58, 43, 0.16);
+}
+
+.move-counter {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.turn-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.turn-banner.is-human {
+  color: var(--accent-jade);
+}
+
+.turn-banner.is-thinking {
+  color: var(--board-frame-dark);
+}
+
+.turn-banner.is-ended {
+  color: var(--accent-primary);
+}
+
+.thinking-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.thinking-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  animation: thinkingPulse 1.1s infinite ease-in-out;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes thinkingPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* 棋盤舞台與原木立體斜邊框 */
+.board-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+}
+
+.board-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--board-frame-pad);
+  border: var(--board-frame-border) solid var(--board-frame-dark);
+  border-radius: 10px;
+  background: linear-gradient(
+    145deg,
+    #a87a42 0%,
+    #7d562c 42%,
+    #5f3f1e 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(216, 182, 122, 0.72),
+    inset 0 -1px 2px rgba(40, 22, 8, 0.55),
+    var(--shadow-board);
+}
+
+.board-canvas {
+  display: block;
+  border-radius: 4px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.board-canvas.is-disabled {
+  cursor: default;
+}
+
+/* 圓形觸控放大鏡（fixed 定位避免被父層裁切或造成水平捲動） */
+.touch-loupe {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  border-radius: 50%;
+  background-color: var(--board-frame-dark);
+  box-shadow:
+    0 0 0 3px #fffbf4,
+    0 0 0 4.5px #5a3e24,
+    0 14px 32px rgba(32, 18, 6, 0.42),
+    0 4px 10px rgba(32, 18, 6, 0.24);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 底部操作列（4 等寬文字按鈕，手機高 54px / 平板高 56px） */
+.game-actions {
+  flex: 0 0 var(--actionbar-height);
+  height: var(--actionbar-height);
+  width: 100%;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 251, 244, 0.92);
+  border-top: 1px solid var(--border-warm);
+}
+
+.action-grid {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.action-btn {
+  min-height: 54px;
+  height: 54px;
+  padding: 4px 2px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-warm);
+  background-color: var(--surface-card);
+  box-shadow: var(--shadow-btn);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.action-btn.is-active {
+  background-color: var(--accent-jade-soft);
+  border-color: var(--accent-jade);
+  color: var(--accent-jade);
+}
+
+.action-btn-label {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* 平板尺寸優化 */
+@media (min-width: 640px) {
+  .game-topbar {
+    padding: 8px 20px;
+    gap: 14px;
+  }
+
+  .topbar-btn {
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 14.5px;
+    gap: 6px;
+  }
+
+  .topbar-pill {
+    max-width: 280px;
+    padding: 4px 14px;
+  }
+
+  .topbar-pill-main {
+    font-size: 15px;
+  }
+
+  .topbar-pill-sub {
+    font-size: 12.5px;
+  }
+
+  .game-status {
+    padding: 6px 24px;
+    gap: 6px;
+  }
+
+  .player-chip {
+    font-size: 14px;
+    padding: 4px 12px;
+  }
+
+  .move-counter {
+    font-size: 14px;
+  }
+
+  .turn-banner {
+    font-size: 16px;
+  }
+
+  .board-stage {
+    padding: 16px 24px;
+  }
+
+  .game-actions {
+    padding: 10px 24px;
+  }
+
+  .action-grid {
+    gap: 12px;
+    max-width: 676px;
+  }
+
+  .action-btn {
+    min-height: 56px;
+    height: 56px;
+    gap: 4px;
+  }
+
+  .action-btn-label {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 365px) {
+  .topbar-btn {
+    padding: 0 7px;
+    font-size: 12.5px;
+  }
+
+  .action-grid {
+    gap: 6px;
+  }
+
+  .action-btn-label {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,81 @@
+/* 原木宣紙視覺設計變數（純 Vanilla CSS，無外部字體或圖片 URL） */
+
+:root {
+  /* 宣紙與卡片色系 */
+  --bg-paper: #f5efe4;
+  --bg-paper-edge: #e9decc;
+  --surface-card: #fffbf4;
+  --surface-soft: #f8f1e5;
+  --surface-pressed: #efe3d0;
+  --border-warm: #d9c8b0;
+  --border-strong: #c2aa89;
+
+  /* 墨色階層（針對長輩閱讀高對比 >= 6:1） */
+  --ink-primary: #2a1f16;
+  --ink-secondary: #66503c;
+  --ink-muted: #78604a;
+  --ink-inverse: #fffbf4;
+
+  /* 印泥朱紅與翡翠強調色 */
+  --accent-primary: #8b3a2b;
+  --accent-primary-hover: #762f22;
+  --accent-primary-active: #62261b;
+  --accent-primary-soft: #f9ebe7;
+
+  --accent-jade: #2d6a4f;
+  --accent-jade-hover: #245740;
+  --accent-jade-soft: #ebf5ef;
+  --hint-jade: #1a8f6b;
+
+  /* 原木榧木棋盤色系 */
+  --accent-wood: #b88642;
+  --board-frame: #7d562c;
+  --board-frame-dark: #5a3e24;
+  --board-frame-highlight: #d8b67a;
+
+  /* 標記與提示色 */
+  --last-move-red: #d92b2b;
+  --win-gold: #ffd95e;
+  --win-gold-glow: #ffb703;
+  --forbidden-bg: rgba(139, 28, 28, 0.96);
+  --forbidden-border: #f3c6a5;
+  --info-bg: rgba(45, 72, 58, 0.95);
+
+  /* 字體堆疊（系統繁體中文優先） */
+  --font-sans:
+    'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Heiti TC',
+    'Source Han Sans TC', system-ui, -apple-system, sans-serif;
+  --font-serif:
+    'Noto Serif TC', 'PMingLiU', 'PingFang TC', 'Microsoft JhengHei', serif;
+
+  /* 圓角與陰影 */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-card:
+    0 2px 6px rgba(62, 38, 16, 0.06), 0 10px 26px rgba(62, 38, 16, 0.08);
+  --shadow-btn: 0 2px 4px rgba(56, 32, 12, 0.1);
+  --shadow-cta:
+    0 4px 14px rgba(139, 58, 43, 0.3), inset 0 1px 0 rgba(255, 240, 224, 0.28);
+  --shadow-board:
+    0 12px 28px rgba(48, 28, 10, 0.26), 0 3px 8px rgba(48, 28, 10, 0.18);
+  --shadow-modal: 0 18px 48px rgba(34, 20, 8, 0.34);
+
+  /* 對局版面高度基準（對齊 390×844 手機與 768×1024 平板） */
+  --topbar-height: 56px;
+  --status-height: 68px;
+  --actionbar-height: 76px;
+  --board-frame-pad: 4px;
+  --board-frame-border: 2px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --topbar-height: 64px;
+    --status-height: 76px;
+    --actionbar-height: 84px;
+    --board-frame-pad: 6px;
+  }
+}
